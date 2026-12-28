@@ -1,0 +1,59 @@
+THREADS OF TRADITION — PEMBARUAN EVALUASI & TENTANG
+================================================
+
+Paket ini dibuat untuk struktur repository
+https://github.com/mhraniadellia/ThreadsOf-Tradition
+(commit 8da8d93).
+
+1. Hentikan Streamlit dengan Ctrl+C.
+2. Ekstrak isi ZIP (tiga file) langsung ke folder proyek yang
+   berisi app.py, artifacts/, assets/, batik_core.py.
+3. Buka Terminal PowerShell pada folder tersebut.
+4. Jalankan:
+   .\.venv\Scripts\python.exe apply_research_upgrade.py
+   (atau python apply_research_upgrade.py jika venv aktif.)
+   Script memeriksa struktur app.py, menyimpan app.py.before_research_upgrade,
+   dan hanya mengganti rute evaluasi dan Tentang. Jangan hapus cadangan.
+5. Jalankan seperti biasa:
+   .\.venv\Scripts\python.exe -m streamlit run app.py
+6. Buka menu Evaluasi dan Tentang. Coba grafik, tab dan filter.
+
+Altair digunakan untuk grafik interaktif. Altair sudah merupakan
+dependensi Streamlit 1.49.1, jadi tidak perlu mengubah requirements.txt
+jika lingkungan instalasi proyek lengkap. Jika belum tersedia:
+   .\.venv\Scripts\python.exe -m pip install altair
+
+Jika script menolak perubahan, JANGAN paksa timpa app.py. Integrasi manual:
+- Ganti isi blok elif page == "evaluasi": (sampai sebelum elif katalog)
+  dengan:
+    from research_pages import render_evaluation
+    render_evaluation(art, ARTIFACTS, summary, classes, comparison, recommended, display_label)
+- Ganti isi blok else terakhir (halaman Tentang, sebelum render(art.footer()))
+  dengan:
+    from research_pages import render_about
+    render_about(art, ARTIFACTS, summary, classes, comparison, recommended, display_label)
+
+Pastikan indentasi kedua baris adalah 4 spasi.
+
+Untuk rollback:
+  Copy-Item app.py.before_research_upgrade app.py -Force
+
+PERUBAHAN
+- Evaluasi: kartu metrik, grafik bar interaktif, tabel metrik berbentuk
+  progress bar, detail learning curves, heatmap confusion matrix, analisis
+  kesalahan, grafik dan tabel per motif, XAI serta download CSV.
+- Tentang: studi kasus, tujuan, alur penelitian, data dan sampling,
+  pembagian data, perbandingan arsitektur, alur aplikasi serta batasan.
+- Angka dibaca dari artifacts asli; tidak ada training ulang dan tidak
+  ada perubahan confidence/Unknown maupun file model.
+- Halaman Beranda, Koleksi motif dan Identifikasi dipertahankan.
+- UI mengikuti nuansa krem, cokelat, hijau redup dan tipografi awal.
+
+CATATAN VALIDASI
+Paket lulus pemeriksaan sintaks, pemasangan patch pada struktur uji, dan
+Streamlit AppTest versi 1.49.1. Pengujian memakai comparison.csv yang
+diperiksa dari repo dan data fixture mengikuti skema CSV hasil penelitian
+untuk menguji seluruh tab, pemilihan model, matriks persentase, filter laporan,
+serta grafik distribusi. Fixture tidak disertakan dalam paket.
+Repository tidak dapat di-clone ke lingkungan eksekusi, sehingga demo visual
+dan integrasi model end-to-end perlu diperiksa pada komputer pemilik proyek.

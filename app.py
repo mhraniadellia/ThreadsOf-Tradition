@@ -186,36 +186,8 @@ if page == "identifikasi":
                 st.caption("Jika foto kurang cocok dengan 15 motif, hasilnya Unknown.")
 
 elif page == "evaluasi":
-    render(art.page_heading("Perbandingan model", f"{recommended_name} memperoleh F1 makro tertinggi pada data validasi. Berikut hasil kedua model pada 750 foto uji yang sama."))
-    for col,key in zip(st.columns(2),[recommend_key]+[k for k in MODEL_NAMES if k!=recommend_key]):
-        row=metrics.loc[key]
-        accuracy=f"{row['accuracy']:.2%}".replace(".",",")
-        f1=f"{row['f1_macro']:.2%}".replace(".",",")
-        with col:
-            render(f'<section class="summary"><h2>{MODEL_NAMES[key]}</h2>'
-                   f'<dl><div><dt>Akurasi</dt><dd>{accuracy}</dd></div>'
-                   f'<div><dt>F1 makro</dt><dd>{f1}</dd></div></dl>'
-                   f'<small>Epoch terbaik {int(row["best_epoch"])} dari {int(row["epochs_run"])}. '
-                   f'Pelatihan berlangsung {round(row["training_seconds"]/60)} menit.</small></section>')
-    st.caption("Hasil uji ini mencakup 15 motif sebelum pemeriksaan Unknown. Kemampuan menolak foto di luar kelas belum diukur pada set uji tersendiri.")
-    display=comparison[["model","accuracy","precision_macro","recall_macro","f1_macro","validation_f1_macro","parameters","model_size_mb"]].copy()
-    display.columns=["Model","Accuracy","Precision macro","Recall macro","F1 macro","F1 validation","Parameter","Model (MB)"]
-    for c in ["Accuracy","Precision macro","Recall macro","F1 macro","F1 validation"]:
-        display[c]=display[c].map(lambda v:f"{v:.2%}")
-    display["Model (MB)"]=display["Model (MB)"].map(lambda v:f"{v:.2f}")
-    st.dataframe(display,hide_index=True,width="stretch")
-    with st.expander("Grafik perbandingan skor"):
-        show_file("model_comparison.png","Skor pada data uji")
-    for key in ["cnn","resnet50"]:
-        with st.expander(f"Evaluasi {MODEL_NAMES[key]}",expanded=key==recommend_key):
-            a,b=st.columns(2)
-            with a: show_file(f"{key}_learning_curves.png","Learning curves")
-            with b: show_file(f"{key}_confusion.png","Confusion matrix")
-            report=ARTIFACTS/f"{key}_report.csv"
-            if report.is_file():
-                st.dataframe(pd.read_csv(report,index_col=0),width="stretch")
-    st.header("Contoh Grad-CAM")
-    show_file("gradcam_example.png","Visualisasi tersimpan dari data test")
+    from research_pages import render_evaluation
+    render_evaluation(art, ARTIFACTS, summary, classes, comparison, recommended, display_label)
 
 elif page == "katalog":
     render(art.page_heading("Koleksi motif", "Pilih salah satu dari 15 contoh kain untuk mencoba identifikasi."))
@@ -244,19 +216,7 @@ elif page == "katalog":
         col.metric(label,f"{splits[key]:,}".replace(",","."))
     st.markdown("[Sumber gambar di Indonesia Motif Batik Dataset](https://www.kaggle.com/datasets/ravyardiankusuma/indonesia-motif-batik-dataset)")
 else:
-    render(art.page_heading("Tentang Threads of Tradition", "Proyek UAP Machine Learning, Program Studi Informatika, Universitas Muhammadiyah Malang."))
-    left,right=st.columns([1.15,1],gap="large")
-    with left:
-        st.image(str(art.ASSETS/"atelier_craft.webp"),width="stretch")
-    with right:
-        st.header("Dari kain ke prediksi")
-        st.write("Kedua model mempelajari 15 motif dari 6.000 gambar latih. Dari total 7.500 gambar, 750 dipakai untuk validasi dan 750 untuk pengujian. Setiap foto diubah menjadi citra RGB berukuran 224 × 224 piksel. Model kemudian menghitung skor untuk tiap motif.")
-        st.write("Custom CNN mempelajari ciri motif dari awal. ResNet50 memanfaatkan bobot pralatih ImageNet untuk mengenali pola visual, lalu lapisan klasifikasinya dilatih dengan citra batik.")
-        st.header("Kapan hasilnya Unknown?")
-        st.write("Untuk kedua model, ResNet50 membandingkan ciri foto dengan satu contoh tiap motif. Jika kemiripan terlalu rendah, contoh lain jauh lebih mirip, atau skor model rendah, aplikasi menampilkan Unknown. Foto nonbatik dan motif di luar katalog masih bisa lolos.")
-        st.header("Cara membaca Grad-CAM")
-        st.write("Warna hangat menandai bagian gambar yang berkontribusi pada prediksi. Peta ini hanya ditampilkan saat aplikasi menerima prediksi motif.")
-        render(art.link("identifikasi","Coba identifikasi"))
-    st.caption("Ilustrasi dekoratif dibuat dengan bantuan AI. Foto pada katalog berasal dari contoh dataset batik.")
+    from research_pages import render_about
+    render_about(art, ARTIFACTS, summary, classes, comparison, recommended, display_label)
 
 render(art.footer())
