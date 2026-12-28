@@ -1,0 +1,67 @@
+{
+  "files_found": 111685,
+  "files_scanned": 111685,
+  "invalid_images": 0,
+  "duplicate_files": 160,
+  "extra_source_variants": 0,
+  "conflicting_unique_images_removed": 5,
+  "usable_candidate_images": 111520,
+  "dataset_source": "https://www.kaggle.com/datasets/ravyardiankusuma/indonesia-motif-batik-dataset",
+  "dataset_mode": "kaggle",
+  "local_source": "/kaggle/input/indonesia-motif-batik-dataset",
+  "seed": 42,
+  "image_size": [
+    224,
+    224
+  ],
+  "usable_images": 7500,
+  "class_counts": {
+    "bali barong": 500,
+    "bali merak": 500,
+    "jakarta ondelondel": 500,
+    "jakarta tumpal": 500,
+    "jawabarat megamendung": 500,
+    "jawatengah jlamprang": 500,
+    "jawatengah kembangsepatu": 500,
+    "jawatengah kemukus": 500,
+    "jawatengah naga": 500,
+    "jawatengah parangkusumo": 500,
+    "jawatengah sidoluhur": 500,
+    "jawatengah truntum": 500,
+    "lampung bledheg": 500,
+    "lampung gajah": 500,
+    "yogyakarta kawung": 500
+  },
+  "split_counts": {
+    "train": 6000,
+    "validation": 750,
+    "test": 750
+  },
+  "class_names": [
+    "bali barong",
+    "bali merak",
+    "jakarta ondelondel",
+    "jakarta tumpal",
+    "jawabarat megamendung",
+    "jawatengah jlamprang",
+    "jawatengah kembangsepatu",
+    "jawatengah kemukus",
+    "jawatengah naga",
+    "jawatengah parangkusumo",
+    "jawatengah sidoluhur",
+    "jawatengah truntum",
+    "lampung bledheg",
+    "lampung gajah",
+    "yogyakarta kawung"
+  ],
+  "epochs_max": 20,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "split_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "tensorflow_version": "2.22.0",
+  "keras_version": "3.15.1"
+}

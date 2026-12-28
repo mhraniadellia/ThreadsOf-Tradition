@@ -1,0 +1,7 @@
+{
+  "model": "ResNet50",
+  "key": "resnet50",
+  "selection_metric": "validation_f1_macro",
+  "selection_score": 0.9852545820754789,
+  "test_f1_macro": 0.9825154104045859
+}

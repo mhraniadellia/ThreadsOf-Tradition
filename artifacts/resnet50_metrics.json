@@ -1,0 +1,16 @@
+{
+  "model": "ResNet50",
+  "key": "resnet50",
+  "accuracy": 0.9826666666666667,
+  "precision_macro": 0.982569951057346,
+  "recall_macro": 0.9826666666666667,
+  "f1_macro": 0.9825154104045859,
+  "f1_weighted": 0.9825154104045858,
+  "training_seconds": 457.97347133799985,
+  "epochs_run": 13,
+  "best_epoch": 9,
+  "parameters": 23618459,
+  "model_size_mb": 95.404143,
+  "validation_f1_macro": 0.9852545820754789,
+  "test_images": 750
+}

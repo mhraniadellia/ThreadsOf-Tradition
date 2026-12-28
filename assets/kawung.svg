@@ -1,0 +1,8 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="-26 -26 52 52">
+<g fill="#193552" id="pod">
+<path fill-rule="evenodd" d="M1 -2 Q0 -24 21 -21 Q24 0 1 -2 M4 -5 Q19 -4 18 -18 Q4 -19 4 -5"/>
+<path fill="#ab6d2e" d="M6 -7 Q6 -16 16 -16 Q16 -6 6 -7"/>
+<path d="M0 -26 L3 -21 L0 -15 L-3 -21Z"/>
+<circle cy="-11" r="1.4"/>
+</g><use xlink:href="#pod" transform="rotate(90)"/><use xlink:href="#pod" transform="rotate(180)"/><use xlink:href="#pod" transform="rotate(270)"/>
+<circle r="3.3" fill="#fcf9f1"/><circle r="2.3" fill="#a46324"/></svg>

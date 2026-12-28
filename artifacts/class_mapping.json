@@ -1,0 +1,77 @@
+[
+  {
+    "class_id": 0,
+    "label": "bali barong",
+    "display_name": "Bali Barong"
+  },
+  {
+    "class_id": 1,
+    "label": "bali merak",
+    "display_name": "Bali Merak"
+  },
+  {
+    "class_id": 2,
+    "label": "jakarta ondelondel",
+    "display_name": "Jakarta Ondelondel"
+  },
+  {
+    "class_id": 3,
+    "label": "jakarta tumpal",
+    "display_name": "Jakarta Tumpal"
+  },
+  {
+    "class_id": 4,
+    "label": "jawabarat megamendung",
+    "display_name": "Jawabarat Megamendung"
+  },
+  {
+    "class_id": 5,
+    "label": "jawatengah jlamprang",
+    "display_name": "Jawatengah Jlamprang"
+  },
+  {
+    "class_id": 6,
+    "label": "jawatengah kembangsepatu",
+    "display_name": "Jawatengah Kembangsepatu"
+  },
+  {
+    "class_id": 7,
+    "label": "jawatengah kemukus",
+    "display_name": "Jawatengah Kemukus"
+  },
+  {
+    "class_id": 8,
+    "label": "jawatengah naga",
+    "display_name": "Jawatengah Naga"
+  },
+  {
+    "class_id": 9,
+    "label": "jawatengah parangkusumo",
+    "display_name": "Jawatengah Parangkusumo"
+  },
+  {
+    "class_id": 10,
+    "label": "jawatengah sidoluhur",
+    "display_name": "Jawatengah Sidoluhur"
+  },
+  {
+    "class_id": 11,
+    "label": "jawatengah truntum",
+    "display_name": "Jawatengah Truntum"
+  },
+  {
+    "class_id": 12,
+    "label": "lampung bledheg",
+    "display_name": "Lampung Bledheg"
+  },
+  {
+    "class_id": 13,
+    "label": "lampung gajah",
+    "display_name": "Lampung Gajah"
+  },
+  {
+    "class_id": 14,
+    "label": "yogyakarta kawung",
+    "display_name": "Yogyakarta Kawung"
+  }
+]
